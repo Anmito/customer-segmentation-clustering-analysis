@@ -1,5 +1,6 @@
 # Customer Segmentation with Clustering and PCA
-This assignment is based on a previous course assignment, but it has been refined.
+This assignment is based on a previous course assignment, but it has been refined. 
+Artificial intelligence has been used to correct coding errors and to assist in writing analyses.
 
 ## What was the most difficult part in this exercise? 
 The most difficult part to me of the exercise was understanding how the different stages of the analysis were connected. It was not enough to run the clustering algorithms; the data first had to be cleaned and standardized correctly, after which the predictions, silhouette scores, and cluster centroids had to be stored for each tested number of clusters.
@@ -144,7 +145,7 @@ The smallest observed value becomes 0 and the largest becomes 1. Intermediate ob
 
 This transformation is useful when a fixed range is required. However, it depends directly on the two extreme values and is therefore sensitive to outliers.
 
-[Min-Max scaling](image-5.png)
+![Min-Max scaling](image-5.png)
 
 #### 5.2 Standardization 
 
