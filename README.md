@@ -86,6 +86,7 @@ The gender bar plot presents relative frequencies rather than raw counts. The fe
 Because the y-axis is limited to 0–1, a bar height of 0.56 means 56% rather than 56 customers. This common scale makes proportions easy to compare.
 
 The graph should be interpreted as a description of this sample only. It does not establish that the same proportions apply to the complete customer population.
+
 ![Gender proportions](image.png2)
 
 
