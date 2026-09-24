@@ -1,4 +1,4 @@
-# Customer Segmentation with Hierarchical Clustering and PCA
+# Customer Segmentation with Clustering and PCA
 This assignment is based on a previous course assignment, but it has been refined.
 
 ## What was the most difficult part in this exercise? 
@@ -20,18 +20,27 @@ The analysis uses the following customer attributes:
 * spending_score: a score describing the customer's spending behaviour;
 
 For exmple we have (customer ID is first): 0001,Male,19,15,39
+
+
 The customer ID is not used as an input feature because it identifies a row but does not describe customer behaviour.
 
 ### Requirements
 import numpy as np
+
 import pandas as pd
+
 import matplotlib.pyplot as plt
+
 import seaborn as sns
 
 from matplotlib.patches import Ellipse
+
 from sklearn.preprocessing import minmax_scale, scale
+
 from sklearn.cluster import AgglomerativeClustering
+
 from sklearn.metrics import silhouette_score
+
 from sklearn.decomposition import PCA
 
 ### 2.  Initial data inspection & data cleaning
@@ -39,12 +48,15 @@ from sklearn.decomposition import PCA
 The structure and descriptive statistics of the dataset can be inspected with:
 
 data.info()
+
 data.describe(include="all")
+
 The argument include="all" asks Pandas to summarize both numeric and categorical columns. Numeric columns receive statistics such as the mean, standard deviation, minimum, quartiles, and maximum. Categorical columns receive information such as the number of unique values, most common value, and its frequency.
 
 ### Cleaning the gender variable (Task 4.)
 
 The data contained the values Female, Male, and M. I decided to remove the category "M". After cleaning, the dataset contains 112 female and 85 male customers. (=197 persons). I found myself thinking that “M” and “Male” probably should have been combined instead of deleted, but it was already too late :p.
+
 ![Gender variable before](image-1.png)
 ![Gender variable after cleaning](image-2.png)
 
