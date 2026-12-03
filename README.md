@@ -62,8 +62,8 @@ The argument include="all" asks Pandas to summarize both numeric and categorical
 
 The data contained the values Female, Male, and M. I decided to remove the category "M". After cleaning, the dataset contains 112 female and 85 male customers. (=197 persons). I found myself thinking that “M” and “Male” probably should have been combined instead of deleted, but it was already too late :p.
 
-![Gender variable before](image-1.png)
-![Gender variable after cleaning](image-2.png)
+![Gender variable before](docs/images/image-1.png)
+![Gender variable after cleaning](docs/images/image-2.png)
 
 ### 3. Analysis of the original distributions
 
