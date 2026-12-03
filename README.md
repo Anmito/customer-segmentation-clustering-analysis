@@ -91,7 +91,7 @@ Because the y-axis is limited to 0–1, a bar height of 0.56 means 56% rather th
 
 The graph should be interpreted as a description of this sample only. It does not establish that the same proportions apply to the complete customer population.
 
-![Gender variable after cleaning](image-2.png)
+![Gender variable after cleaning](docs/images/image-2.png)
 
 
 ### 4. Feature generation and exploration (Task 5.)
@@ -116,7 +116,7 @@ The sample therefore emphasizes customers aged 30 and above: 145 of the 200 cust
 
 The bar chart shows group sizes, not the spread of exact ages within each group. It also does not show whether customers at a particular age are concentrated near the lower or upper boundary of a category.
 
-![ Distribution of customers by age category](image-3.png)
+![ Distribution of customers by age category](docs/images/image-3.png)
 
 #### 4.2 Joint distribution of age and income categories 
 
@@ -130,7 +130,7 @@ The grouped bar chart compares income-category counts within each age category. 
 * The highest 121–150k category is rare. It contains only about four customers in total: approximately three aged 30–39 and one aged 40–49.
 * The 91–120k category is also concentrated among customers aged 30–39, who account for about 10 of its observations.
 
-![Joint distribution of age and income categories](image-4.png)
+![Joint distribution of age and income categories](docs/images/image-4.png)
 
 ### 5. Scaling the numeric attributes (Task 6.)
 
@@ -148,7 +148,7 @@ The smallest observed value becomes 0 and the largest becomes 1. Intermediate ob
 
 This transformation is useful when a fixed range is required. However, it depends directly on the two extreme values and is therefore sensitive to outliers.
 
-![Min-Max scaling](image-5.png)
+![Min-Max scaling](docs/images/image-5.png)
 
 #### 5.2 Standardization 
 
@@ -164,7 +164,7 @@ Standardization does not restrict values to a fixed interval. Large positive or 
 
 Tiny calculated means such as -1.02e-16 are effectively zero and result from floating-point precision. A Pandas standard deviation of approximately 1.0025 instead of exactly 1 results from Pandas using the sample standard deviation by default. Using ddof=0 confirms the population standard deviation of 1 used by scikit-learn.
 
-![Standardization](image-6.png)
+![Standardization](docs/images/image-6.png)
 
 ### 6. Analysis of the data boxplots (Task 6.)
 
@@ -194,7 +194,7 @@ The standardized plot expresses values in standard-deviation units. Values occur
 
 The same high-income observation remains visible as a potential outlier, now at approximately 2.9 standard deviations above the mean. Scaling changes the numerical axis but does not remove unusual observations or change the ordering of the data.
 
-![Scaled data boxplots](image-7.png)
+![Scaled data boxplots](docs/images/image-7.png)
 
 ### 7. Effect of an artifical outlier (Task 6.)
 
@@ -214,7 +214,7 @@ Consequently, every genuine age is compressed into approximately the bottom 39% 
 
 This is a strong visual demonstration of min–max scaling's sensitivity to outliers. One extreme observation determines an endpoint of the entire scale.
 
-![Min-Max scaling with & without the outlier](image-8.png)
+![Min-Max scaling with & without the outlier](docs/images/image-8.png)
 
 ### 7.2 Standardization with and without the outlier
 
@@ -225,7 +225,7 @@ The ordinary ages become slightly more compressed because the outlier increases 
 The boxplot's central line remains slightly below zero because it represents the median, while standardization centres the mean. The very large value pulls the mean upward more strongly than it affects the median.
 
 
-![Standardization with & without the outlier](image-9.png)
+![Standardization with & without the outlier](docs/images/image-9.png)
 
 ### 8. Agglomerative hierarchical clustering (Task 7.)
 
@@ -291,7 +291,7 @@ Ward linkage often creates compact, approximately spherical, and relatively bala
 
 All combinations of 2–10 clusters and the four linkage criteria were evaluated, producing 36 models. The best linkage for each cluster count was:
 
-![Best linkage per cluster](image-11.png)
+![Best linkage per cluster](docs/images/image-11.png)
 
 #### 8.3 What the silhouette score coefficient means? 
 
@@ -350,7 +350,7 @@ The shapes are visual summaries rather than exact cluster boundaries. Some valid
 
 The lower-left ellipse is small and isolated, indicating a compact, clearly separated group. Several central ellipses overlap, reinforcing the conclusion that the central customer groups are harder to distinguish. The elongated lower-right ellipse indicates greater variation along PC1 than PC2 within that group.
 
-![PCA projection with cluster ellipses ](image-10.png)
+![PCA projection with cluster ellipses ](docs/images/image-10.png)
 
 ### 10. Five clusters: effect of the linkage criterion (Task 8.)
 
@@ -369,7 +369,7 @@ Single linkage behaves very differently. Almost all observations belong to one l
 The result illustrates the chaining effect: a series of locally close customers can connect broad areas of the dataset even when the resulting large cluster is not globally compact.
 
 
-![Five clusters](image-12.png)
+![Five clusters](docs/images/image-12.png)
 
 #### 10.1 Ward linkage, effect of the number of clusters
 
@@ -385,7 +385,7 @@ Five clusters require some structures to be merged. The plot remains interpretab
 ##### Ten clusters
 Ten clusters create a more fragmented solution with several small groups. More clusters always permit a finer division, but finer does not automatically mean better. Here, the extra subdivisions do not correspond to equally clear natural structures, and the score remains below the six-cluster result.
 
-![Four best clusters using ward](image-13.png)
+![Four best clusters using ward](docs/images/image-13.png)
 
 #### 10.2 Do the visual interpretation and silhouette score coefficient agree? 
 
@@ -407,7 +407,7 @@ K-means works as follows:
 
 The four plots show the K-Means solutions with the highest silhouette coefficients. The six-cluster solution achieved the highest score, approximately 0.428, followed closely by the nine-, seven-, and five-cluster solutions. The red X markers show the cluster centroids after they have been transformed into the same two-dimensional PCA space as the customer observations. Each centroid represents the average standardized position of its cluster in terms of age, income, and spending score. The plots contain exactly one data centroid for each cluster. As the number of clusters increases, the customer groups are divided into smaller and more detailed segments. However, the silhouette results indicate that six clusters provide the best tested balance between cluster compactness and separation.
 
-![K-means clustering](image-14.png)
+![K-means clustering](docs/images/image-14.png)
 '
 ### 12. Interpretation of the customer clusters (Task 10.)
 
@@ -427,11 +427,11 @@ The four plots show the K-Means solutions with the highest silhouette coefficien
 
 The clusters therefore reveal several meaningful contrasts. Clusters 2 and 3 have similarly high incomes, but their spending behaviour is almost opposite. Likewise, clusters 4 and 5 both have low incomes, but Cluster 4 contains young high spenders, whereas Cluster 5 contains older low spenders. Clusters 0 and 1 have moderate income and spending levels but differ clearly in age. This demonstrates why examining all three features together is more informative than studying each feature separately.
 
-![Spending Score by Cluster](image-15.png)
+![Spending Score by Cluster]((docs/images/image-15.png)
 
-![Age by clusters](image-16.png)
+![Age by clusters](docs/images/image-16.png)
 
-![Income by clustera](image-17.png)
+![Income by clustera](docs/images/image-17.png)
 
 ### 13.  Exercise limitations
 
