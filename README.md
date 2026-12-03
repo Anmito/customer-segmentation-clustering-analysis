@@ -82,7 +82,7 @@ The spending-score distribution covers nearly the full 1–99 range. Customers t
 
 The histograms display frequencies, so taller bars indicate more customers within an interval. They complement the later boxplots, which emphasize medians, quartiles, spread, and outliers instead of exact frequencies.
 
-![Histogram of numeric features](image.png)
+![Histogram of numeric features](docs/images/image.png)
 
 #### 3.2 Gender proportions (Task 4.)
 
